@@ -30,7 +30,7 @@ Eligibility, an application with 25 employees (the made-up rule allows at most 1
 | false | STOP | HTTP 422 | goes on; Studio only logs it |
 | false | FLAG | HTTP 200 | goes on |
 
-The same application with **4** employees went on in every combination. Block answers in these runs took 266 to 484 ms.
+The same application with **4** employees went on in every combination. In these runs the eligibility steps took 356 to 484 ms (time of the officer's whole action call).
 
 **What the people see on a stop:**
 - **The officer** sees Studio's error code for the action (`WF_UPDATE_ERROR_<SERVICE>_<ACTION>`), not the block's reason. The reason is inside the
@@ -44,7 +44,7 @@ The same application with **4** employees went on in every combination. Block an
 | The block | Required step | Optional step |
 |---|---|---|
 | is down (HTTP 503) | stops | goes on |
-| is silent | stops after about 25 s | goes on after about 25 s: the person waits |
+| is silent | stops after about 25 s (cut by the demo's gate; Studio's own limit is longer) | goes on after the same wait: the person waits |
 | answers HTTP 200 with `"status": "FAILURE"` | **goes on**: Studio reads only the HTTP status | goes on |
 | answers bad JSON, an empty 200, 401, 400, 422 or 503 at apply | all stop the same way, with the same error | skipped, the case is made |
 
@@ -78,7 +78,7 @@ Read from the probe's own log (keys only; values not kept):
 | Risk score at inspection | risk stand-in at the inspect action, required, stop | high score: stopped; medium and low: went on with the score; no map point: "not checked (input missing)", went on |
 | Inspector's location | an inspection action sent with a photo carrying latitude, longitude and time | the steps **at that action** got the position, so a block can compare it with the case's map point today; the workflow history keeps the photo but **not** its position |
 | Inspection checklist | a checklist for the inspect action (made for the test, then switched off) | Studio opens it before the action; answers are kept and shown on the case page; **the block step at the same action gets none of the answers**; the only question types offered are single-choice and text, so the location is typed text |
-| Inspector's app | Studio's own calls with the **inspector's own login**: pending work, one case, checklists, upload a photo, take the action | all work; Studio's role limits hold (the inspector could not verify or approve); pending items carry no map point or address |
+| Inspector's app | Studio's own calls with the **inspector's own login**: pending work, one case, upload a photo, take the action (checklists read with the admin's login) | all work; Studio's role limits hold (the inspector could not verify or approve); pending items carry no map point or address |
 | One case for one inspector | an action sent with `workflow.assignees` naming the inspector | the case is assigned; "Assigned to me" lists it; Studio's own screen has no "assign to" choice |
 | Citizen applies | the account's citizen login (mobile and one-time code), Studio's own screens | the case is made; the citizen sees only their own cases; a stop at verify is not shown to them |
 | Citizen picks an inspection date | a date question added to the form for the test, then taken out | a real date picker; stored with the case and shown on its page; **not in the inbox**; a past date is accepted; the citizen can't change it after applying |

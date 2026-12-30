@@ -94,7 +94,7 @@ Only targets the code sets or tests measured. Otherwise: no target set.
 | Performance | NFR-P2 | One look-up | 3 s to connect, 3 s for the answer (`ELIGIBILITY_REGISTRY_TIMEOUT`) | code |
 | Performance | NFR-P3 | Reading rules from MDMS | 5 s to connect, 5 s for the answer (`ELIGIBILITY_MDMS_TIMEOUT`) | code, `MdmsRuleSetStoreTest` |
 | Performance | NFR-P4 | Time a host should give the call | 5,000 ms with the defaults (`recommendedTimeoutMs` in `/v1/info`) | code |
-| Performance | NFR-P5 | Answer time seen on Studio | 266 to 484 ms (block steps on 30 Dec) | Studio's development environment |
+| Performance | NFR-P5 | Answer time seen on Studio | 356 to 484 ms (the officer's whole action call, 30 Dec) | Studio's development environment |
 | Reliability | NFR-R1 | A fault never decides | `NOT_CHECKED` or "an officer checks", never yes or no | `PluginRulesUnavailableTest`, `OptionalLookupsTest`, `PluginSlowRegisterTest` |
 | Reliability | NFR-R2 | Registry or LnP address missing | the block starts; those rules go to an officer | `OptionalLookupsTest` |
 | Reliability | NFR-R3 | Restart, upgrade, rollback | pods come back; answers unchanged | local Kubernetes test, 56 of 56 (20 Dec) |

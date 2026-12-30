@@ -39,8 +39,9 @@ block's own screen; the officer sees the reason for each rule; and Studio keeps 
 | Item | Status |
 |---|---|
 | A check at any Studio action, called by Studio's own step runner | Demo |
-| Stop or flag, chosen per step; a fault never stops an applicant unless the step says so | Demo |
-| Four outcomes and a plain reason per rule | Demo |
+| Stop or flag, chosen per step | Demo |
+| A fault in the rules never stops an applicant unless the step says so | Built and tested |
+| Four outcomes and a plain reason per rule | Built and tested; eligible and not eligible seen on Studio |
 | Rules as versioned data in MDMS; a published version never changes | Built and tested against stand-ins |
 | No database; names, phones and emails never read | Built and tested |
 | Never a guess: a missing answer or a register that is down goes to the officer | Built and tested |

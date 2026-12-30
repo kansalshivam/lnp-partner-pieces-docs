@@ -31,7 +31,7 @@ for any of them yet; where a number exists, it says where it comes from.
 
 | Question | Measure | Where it comes from |
 |---|---|---|
-| Does the block slow the officer's action? | answer time per check | Studio's development environment: 266 to 484 ms (30 Dec); a counter per step is Planned (Studio) |
+| Does the block slow the officer's action? | answer time per check | Studio's development environment: 356 to 484 ms for the whole action call (30 Dec); a counter per step is Planned (Studio) |
 | Does a block failure stop actions it should not? | stops of optional steps (should be none) | Studio's logs |
 
 ## What the block can't measure itself

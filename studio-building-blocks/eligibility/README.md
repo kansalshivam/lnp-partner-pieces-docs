@@ -59,8 +59,9 @@ community identified the household: an officer checks. Answer: `NOT_ELIGIBLE`, f
 | Function | State |
 |---|---|
 | A check at any Studio action, stop or flag, chosen per step | Demo |
-| Four outcomes: eligible, not eligible, needs a check, not checked; a plain reason per rule, in English, Portuguese or French | Demo (English); Built and tested |
-| Stop mode answers HTTP 422 with the plain reason first; a fault never stops an applicant unless the step says so | Demo |
+| Four outcomes: eligible, not eligible, needs a check, not checked; a plain reason per rule, in English, Portuguese or French | Built and tested; eligible and not eligible seen on Studio |
+| Stop mode answers HTTP 422 with the plain reason first | Demo |
+| A fault in the rules never stops an applicant unless the step says so | Built and tested |
 | Checks its own step settings and falls back to the safe choice, naming the mistake | Built and tested |
 | Rules screen: write, check, try on sample answers, publish a new version | Built and tested (locally) |
 | Rules saved in MDMS as versions; publishing needs a signed login with a publishing role | Built and tested against stand-ins |

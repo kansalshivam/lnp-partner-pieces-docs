@@ -25,7 +25,7 @@ is the eligibility block: what data it sees and uses, who may call it, and the t
 
 | Who | May | How it is checked |
 |---|---|---|
-| Studio's application service | call the step address | Studio's trusted host list; inside a cluster, the network policy lets in only Studio's application service and the gateway |
+| Studio's application service | call the step address | inside a cluster, the network policy lets in only Studio's application service and the gateway |
 | Any signed-in user, through the gateway | read rule sets, validate, try, the plain check | the gateway checks the token; look-ups use that user's own access |
 | A rule writer with a publishing role | publish a new rule set version | the block checks the login itself: signature against the realm's keys, account from the login, a role in `ELIGIBILITY_PUBLISH_ROLES`; an ID token is refused |
 | A rule writer with an approver role | publish rules that read a sensitive field | a role in `ELIGIBILITY_SENSITIVE_APPROVER_ROLES` |

@@ -100,7 +100,6 @@ Studio keeps master data for about 10 minutes. Then take the action on two test 
 |---|---|---|---|
 | **Stop** the action on a "no" | `true` | an HTTP error (eligibility: 422) for no, 200 for yes | on no, the action fails and the case stays |
 | Only **inform** | `false` | HTTP 200 | the case goes on; Studio does not keep or show the answer yet |
-| Add a **fee** | `true` | HTTP 200 with `data.demandDetails` | Studio makes the bill (Studio's own calculator works this way) |
 
 - Only an HTTP error stops. A 200 never stops anything, whatever its body says.
 - With `required: true` the action also fails when the block is down, slow past Studio's limit, or a record is missing. Use it only where that

@@ -58,7 +58,7 @@ and accessibility of Studio's own screens are Studio's.
 
 | Socket | Block is slow | Block is down | Switched off or removed |
 |---|---|---|---|
-| S1, optional step | the officer waits (today until Studio's own limit); the case goes on | the case goes on; nothing is recorded today | the step is skipped once its `events` entry is removed |
+| S1, optional step | the person waits (today until Studio's own limit, about 30 s); the case goes on | the case goes on; nothing is recorded today | the step is skipped once its `events` entry is removed |
 | S1, required step | the officer waits | **the action stops for everyone** (Demo: tried) | remove the `events` entry **before** the records, or every action with the step fails |
 | S2 | inside the same click | logged by Studio | the event is not emitted |
 | S4 | the person waits in the block's screen | the person uses Studio's own screens | the link hides |
@@ -165,7 +165,7 @@ Each block has liveness and readiness addresses, and every outside call it makes
 
 ## The answer a block gives
 
-**Today (Demo)**, Studio acts on the HTTP status, on `data.demandDetails` (fees, from the fee step) and on `emits` (further events):
+**Today (Demo)**, Studio acts on the HTTP status and on `emits` (further events); fee lines come from Studio's own fee step:
 
 | The block answers | Required step | Optional step |
 |---|---|---|

@@ -16,7 +16,7 @@ service designer (in Studio's service set-up) and the officer (on Studio's case 
 7. **Try** with sample answers. Nothing is saved.
 8. **Publish.** A new version is added; earlier versions stay as they were. You need a publishing role; a rule set that reads an identity
    number, a home address or a health fact also needs an approver.
-9. **Tell the designer the version**, or let the screen send it to the service's set-up.
+9. **Tell the designer the version.** (The screen also sends it to a host that frames it; Studio handling that is Planned.)
 
 To change a rule later, publish again and point the step at the new version. More: [14-how-to-add-a-rule.md](14-how-to-add-a-rule.md).
 

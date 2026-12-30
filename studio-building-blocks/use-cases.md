@@ -63,11 +63,11 @@ checks how far that is from the case's map point.
 **How it plugs in.** An app of its own (S4), opened by the inspector, signed in with the account's own sign-in. It calls Studio's public APIs
 with the inspector's own login: pending work, one case, the checklist, a photo upload and the action. The day plan is the app's own.
 
-**Tried (Demo, the inspector's own login).** All five calls work, and Studio's role limits hold: the inspector could inspect but not verify or
+**Tried (Demo, the inspector's own login).** Pending work, one case, a photo upload and the action all work, and Studio's role limits hold: the inspector could inspect but not verify or
 approve. A case can be given to one inspector with `workflow.assignees`, and their "Assigned to me" lists it.
 
 **Needed.**
-- The app's sign-in at its own address (a sign-in client per account), or the app served under the Studio host.
+- The account's existing sign-in allowing the app at its own address, or the app served under the Studio host.
 - The map point and locality in pending work, so the app can plan a route without opening each case.
 - A place for the visit date that pending work carries.
 - An "assign to" choice on Studio's own screen.

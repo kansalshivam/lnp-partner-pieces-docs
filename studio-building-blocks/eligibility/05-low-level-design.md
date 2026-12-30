@@ -44,7 +44,7 @@ one store reads and publishes rule sets; one router sends look-ups to the right 
 With `blockAs: STATUS`, a stop is HTTP 200 with `status: FAILURE`; Studio does not read that today, so leave the default. A stop's `message`
 comes first and is plain: the reasons, no codes or addresses.
 
-6. **Logs one line:** `checked account=<tenant> application=<number> action=<action> outcome=<outcome> stopped=<true|false> rules=<code>@<version>`.
+6. **Logs one line:** `checked account=<tenant> application=<number> action=<action> outcome=<outcome> stopped=<true|false> rules=<code> v<version>` (a not-checked run: `outcome=NOT_CHECKED (<error code>) rules=-`).
    No answers, no names, no tokens.
 
 **Example answer, stop mode, not eligible (HTTP 422):**
@@ -54,11 +54,14 @@ comes first and is plain: the reasons, no codes or addresses.
   "status": "FAILURE",
   "reasons": ["A small trade licence is only for businesses with at most 10 employees."],
   "Errors": [ { "code": "ELIGIBILITY_NOT_ELIGIBLE", "message": "...", "description": "..." } ],
-  "emits": [],
+  "emits": [], "responseInfo": {},
   "data": { "operation": "ELIGIBILITY", "applicationNumber": "...", "action": "ACTION_2", "outcome": "NOT_ELIGIBLE",
             "flaggedForOfficer": false, "blockVersion": "0.2.5", "checkedAt": "...",
-            "ruleSet": { "...": "code and version" }, "eligibility": { "...": "every rule's result" } } }
+            "ruleSet": { "...": "code and version" }, "reasons": ["..."],
+            "eligibility": { "...": "every rule's result" } } }
 ```
+
+`data.settingsNotes` is added when a step setting was wrong.
 
 ## Step settings
 
@@ -79,7 +82,7 @@ Set in the service's `events` entry, under `config`.
 
 **Field names.** Studio sends the form by section, so a rule names `<Section>.<Field>`, for example `BusinessDetails.NumberofEmployees`. A field
 with a dot in its own name is found. A choice is its code (`YES`). An empty answer is not sent, so its rule goes to the officer. The area is
-`address.boundaryCode`; the map point is `address.latitude`, `address.longitude`.
+`address.boundaryCode`; the map point is `address.latitude`, `address.longitude` (a location: it needs `sensitiveFields` and an approver).
 
 ## Errors
 
@@ -96,6 +99,7 @@ DIGIT's shape: `{ "Errors": [ { "code", "message", "description" } ] }`.
 | 403 | `ELIGIBILITY_NOT_ALLOWED` | the login has no publishing role |
 | 403 | `ELIGIBILITY_APPROVAL_NEEDED` | the rules read a sensitive field and the login has no approver role |
 | 404 | `ELIGIBILITY_RULESET_NOT_FOUND` | no such rule set or version (plain calls); on the step: `NOT_CHECKED` |
+| 404 | `ELIGIBILITY_NOT_FOUND` | no such address |
 | 405 | `ELIGIBILITY_METHOD_NOT_ALLOWED` | wrong method |
 | 409 | `ELIGIBILITY_PUBLISH_OFF` | publishing is switched off in this installation |
 | 409 | `ELIGIBILITY_PUBLISH_CONFLICT` | two publishes of the same rule set at once; one is refused |

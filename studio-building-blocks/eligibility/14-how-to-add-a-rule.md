@@ -76,7 +76,7 @@ Not sure? Use `PERSON`. An officer then checks it.
 
 - A `value` can be another answer (`"$.otherField"`) or today (`"$today"`). Dates are written `2026-12-31`.
 - **In Studio, a field is `<Section>.<Field>`**, and a choice is compared with its code, usually in capitals (`YES`). The area is
-  `address.boundaryCode`.
+  `address.boundaryCode`; the map point (`address.latitude`, `address.longitude`) is a location and needs `sensitiveFields` and an approver.
 - Join conditions with `all` or `any`, or turn one around with `not`.
 - Work something out first with `fn`: `ageYears`, `daysSince`, `daysUntil`, `count` (with `where`), `sum` (with `of`).
 - Look at every item of a list with `everyItem` or `anyItem` ("nobody in the household can work").

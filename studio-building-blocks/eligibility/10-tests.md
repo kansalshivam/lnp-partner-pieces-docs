@@ -22,12 +22,11 @@ image; the same version in every file; the change list written.
 | Test | Result | Date |
 |---|---|---|
 | Unit and API tests (21 test classes) | **122 of 122** | 31 Dec 2026 |
-| Unit tests, the same code inside a copy of Studio's repo | 122 of 122 | 20 Dec |
 | Screens in a browser | 24 of 24 | 20 Dec |
 | Accessibility and phone width | 10 of 10 | 20 Dec |
 | Own chart on a local cluster, with upgrade and rollback | 56 of 56 | 20 Dec |
 | Studio's real application service calling the image | 39 of 39 | 20 Dec |
-| The chart with the development environment's settings | starts; Studio's application service gets an answer; another pod can't connect | 20 Dec |
+| The chart with the development environment's settings, on a local cluster | starts; Studio's application service gets an answer; another pod can't connect | 20 Dec |
 | Image scan | nothing critical; nothing in the block's own libraries; no secrets | 20 Dec |
 | Security review of the code | two faults found and fixed (a changed kept result could put code on the officer's panel; an ID token counted as a login for publishing); each has a test | 20 Dec |
 
@@ -42,7 +41,7 @@ image; the same version in every file; the change list written.
 | Eligibility at apply, required, stop, 25 employees | no case made; the next block in the same action was not called |
 | Eligibility as a chained step started by another block | ran at once, inside the same request |
 | Eligibility beside Studio's own fee at approve | both ran; one bill line, the fixed fee |
-| Answer time | 266 to 484 ms per block step |
+| Answer time | 356 to 484 ms for the officer's whole action call |
 
 Every run is listed in [../tried-on-studio.md](../tried-on-studio.md). After every round the service's configuration was put back exactly.
 

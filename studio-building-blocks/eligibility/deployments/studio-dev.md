@@ -1,6 +1,6 @@
 # Deployment: Studio's development environment (demo address)
 
-**State: Demo** (working on 30 and 31 Dec 2026).
+**State: Demo** (working on 30 Dec 2026).
 
 > **Host:** DIGIT Studio on DIGIT 3.0, on eGov's Studio development environment. **This part:** one eligibility block, running outside eGov's
 > cluster at a public demo address, called by Studio's application service as a step of one test service.
