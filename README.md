@@ -1,17 +1,20 @@
 # LnP partner pieces: documentation
 
-Three pieces built around **LnP**, eGov's licences and certificates product on DIGIT, and the **DIGIT sandbox**
-([try.digit.org](https://try.digit.org)). None of them is a product on its own: each plugs into a host and sits beside other parts.
+Four pieces built around **LnP**, eGov's licences and certificates product on DIGIT, the **DIGIT sandbox**
+([try.digit.org](https://try.digit.org)) and **DIGIT Studio** on DIGIT 3.0, eGov's low-code builder for public services. None of them is a
+product on its own: each plugs into a host and sits beside other parts.
 
-This repo holds their functional and technical documentation. The code lives in eGov's repos; this repo links to it.
+This repo holds their functional and technical documentation. The code lives in eGov's repos; this repo links to it. The Studio building
+blocks' code is not in an eGov repo yet: bringing it there is their next stage.
 
-## The three pieces
+## The four pieces
 
 | Piece | What it does | Host | State today |
 |---|---|---|---|
 | [Partner dashboard](partner-dashboard/README.md) | Shows how accounts move from sign-up to going live and to daily use | The DIGIT sandbox (a module of the general `sandbox` app); later the partner portal | Live on the sandbox. Base version running on eGov's test environment. Partner portal view planned |
 | [Citizen chat](citizen-chat/README.md) | Lets a citizen apply for and track an LnP licence from the Claude app | LnP: it calls LnP's own services for one account | Deployed on eGov's test environment, not running now. See its status page |
 | [Admin assistant](admin-assistant/README.md) | Answers account admins' questions about setting up LnP, from Help in the admin console, with a page where eGov's team keeps its answers right | The DIGIT sandbox (a second module of the `sandbox` app) and LnP's admin console | In six open pull requests, off until switched on. A three-role version is local only |
+| [Studio building blocks](studio-building-blocks/README.md) | Small services that plug into any Studio service at a place Studio offers, starting with an eligibility check that can stop or flag an action | DIGIT Studio on DIGIT 3.0: a step at a workflow action, or an app a person opens | Eligibility: Demo on Studio's development environment, built and tested locally. The way of plugging in any block: planned, with five use cases tried on Studio's own screens |
 
 ## Read only your part
 
@@ -45,6 +48,8 @@ This repo holds their functional and technical documentation. The code lives in 
 | `deployments/` | One file per place it runs or will run |
 
 A piece may have one or two extra files (for example every number on the dashboard, or how to add the assistant's content).
+The Studio building blocks have a shared part first (the architecture every block follows, how to add a block, the use cases, what was tried
+on Studio and what Studio would add), then one folder per block with the same files.
 
 ## Links to eGov's repos
 
@@ -59,9 +64,11 @@ This repo links to them and never copies them.
 | Word | Meaning |
 |---|---|
 | Live | Running where its users can reach it |
+| Demo | Working with the host on a test environment, from a demo address outside eGov's cluster |
 | Running | Up on a test environment |
 | Not running | Deployed, but down |
 | In an open PR | Written and tested, waiting for review and merge |
+| Built and tested | In the code and tested on a laptop; part of a piece whose other parts are further along |
 | Local only | Built and tested on a laptop, not pushed |
 | Planned | Designed or agreed, not built |
 
