@@ -32,7 +32,7 @@ sequenceDiagram
     P->>M: POST /chats/{id}/messages with admin token (HTTPS)
     M->>K: fetch realm keys, check token (HTTPS)
     M->>M: limits, lock, rude words, mask, stand-ins
-    M->>D: start question; tokens used today (JDBC)
+    M->>D: start question, tokens used today (JDBC)
     M->>C: rules, knowledge, chat, question (HTTPS, stream)
     C-->>M: asks for a look-up
     M->>L: read set-up with admin token (HTTPS GET)

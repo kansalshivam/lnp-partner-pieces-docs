@@ -28,7 +28,7 @@ sequenceDiagram
   AG->>C: redirect to Keycloak, prompt=login
   C->>KC: mobile number, OTP
   KC-->>AG: return with code
-  AG->>KC: exchange code; store LnP tokens encrypted
+  AG->>KC: exchange code, store LnP tokens encrypted
   AG->>C: /permission
   C->>AG: Allow
   AG-->>CL: code at Claude's return address
